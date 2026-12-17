@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayson Café: hotelaria e IA em produção</title>
+<meta name="description" content="Gerente comercial de hotel que constrói os sistemas de IA que o próprio hotel usa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#EEF1EC; --tinta:#1E2B26; --musgo:#4D6B57; --cinza:#7C877F;
+    --linha:#C9D1C8; --latao:#A8772A;
+    --grot:"Familjen Grotesk",system-ui,sans-serif;
+    --serif:"Newsreader",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--papel);color:var(--tinta)}
+  body{margin:0;font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--musgo);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--latao);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+  .col{max-width:680px}
+
+  header{padding:88px 0 56px}
+  .nome{font-family:var(--grot);font-weight:600;font-size:17px;letter-spacing:.01em;color:var(--musgo);margin:0 0 28px}
+  h1{font-family:var(--grot);font-weight:700;font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0 0 28px;max-width:16ch}
+  .lead{font-size:20px;max-width:58ch;margin:0 0 32px}
+  .contato{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--grot);font-size:16px;font-weight:500}
+
+  section{padding:56px 0;border-top:1px solid var(--linha)}
+  h2{font-family:var(--grot);font-weight:600;font-size:26px;letter-spacing:-.01em;margin:0 0 8px}
+  .sub{color:var(--cinza);margin:0 0 36px;max-width:60ch}
+
+  /* o livro-razão: antes e agora */
+  .razao{list-style:none;margin:0;padding:0}
+  .razao li{display:grid;grid-template-columns:200px 1fr 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--linha)}
+  .razao li:last-child{border-bottom:0}
+  .sis{font-family:var(--grot);font-weight:600;font-size:18px;line-height:1.3}
+  .sis small{display:block;font-weight:500;font-size:14px;color:var(--cinza);margin-top:4px}
+  .antes{color:var(--cinza);text-decoration:line-through;text-decoration-color:rgba(124,135,127,.55);text-decoration-thickness:1px}
+  .agora{margin:0}
+  .agora b{font-family:var(--grot);font-weight:700;color:var(--latao)}
+  .cab{display:grid;grid-template-columns:200px 1fr 1fr;gap:28px;font-family:var(--grot);font-size:14px;font-weight:600;color:var(--cinza);padding-bottom:10px;border-bottom:1px solid var(--tinta)}
+
+  .principios{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  .principios h3{font-family:var(--grot);font-weight:600;font-size:19px;margin:0 0 8px;line-height:1.3}
+  .principios p{margin:0;font-size:17px}
+
+  .pilha p{margin:0 0 12px;max-width:72ch}
+  .pilha b{font-family:var(--grot);font-weight:600}
+
+  footer{padding:56px 0 88px;border-top:1px solid var(--linha)}
+  footer p{margin:0 0 16px;max-width:58ch}
+
+  @media (max-width:760px){
+    header{padding:56px 0 40px}
+    .cab{display:none}
+    .razao li{grid-template-columns:1fr;gap:8px}
+    .antes::before{content:"Antes:\00a0";text-decoration:none;display:inline-block;color:var(--cinza)}
+    .agora::before{content:"Agora: ";font-family:var(--grot);font-weight:600;color:var(--musgo)}
+    .principios{grid-template-columns:1fr;gap:28px}
+    body{font-size:17px}
+    .lead{font-size:18px}
+  }
+  @media print{header{padding-top:24px}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="nome">Mayson Café, Fortaleza</p>
+  <h1>Gerencio um hotel e escrevo o software que ele usa.</h1>
+  <p class="lead">Sou gerente comercial do Hotel Rotorua Inn, 55 apartamentos em Fortaleza. Em 2026 tirei do papel, com IA como copiloto, os sistemas que hoje recebem reservas, conferem faturas, atendem hóspedes e preparam o dia da equipe. Todos rodam em produção, com dado real e gente de verdade usando.</p>
+  <nav class="contato" aria-label="Contato">
+    <a href="https://www.linkedin.com/in/maysoncafe">LinkedIn</a>
+    <a href="mailto:cafemayson@gmail.com">cafemayson@gmail.com</a>
+    <a href="https://wa.me/5585994058502">WhatsApp (85) 99405-8502</a>
+    <a href="https://cafemayson-sys.github.io/vitrine-rms/">Projeto público: Vitrine RMS</a>
+  </nav>
+</header>
+
+<section aria-labelledby="t-razao">
+  <h2 id="t-razao">O que mudou na operação</h2>
+  <p class="sub">Cada linha é um trabalho que alguém fazia à mão e que hoje um sistema faz, com o resultado medido.</p>
+  <div class="cab" aria-hidden="true"><span>Sistema</span><span>Antes</span><span>Agora</span></div>
+  <ul class="razao">
+    <li>
+      <div class="sis">Robô de reservas<small>e-mail da operadora para o PMS</small></div>
+      <div class="antes">Cada reserva de operadora chegava por e-mail e era digitada no sistema do hotel.</div>
+      <p class="agora">O robô lê o e-mail e lança a reserva sozinho: <b>95%</b> entram sem ninguém tocar.</p>
+    </li>
+    <li>
+      <div class="sis">Conciliação de faturas<small>operadoras e canais</small></div>
+      <div class="antes">Conferir fatura contra reserva, linha por linha, em planilha.</div>
+      <p class="agora">O sistema casa fatura e reserva e aponta a divergência: <b>95,6%</b> de acerto.</p>
+    </li>
+    <li>
+      <div class="sis">Thalita<small>assistente financeira por WhatsApp</small></div>
+      <div class="antes">Boleto conferido de olho, e o dono sem visão do que vencia.</div>
+      <p class="agora">Lê boleto e nota, confere o valor contra o esperado e manda resumo por texto e voz. <b>Nunca paga nada:</b> prepara, e quem autoriza é gente.</p>
+    </li>
+    <li>
+      <div class="sis">Kia<small>atendimento ao hóspede</small></div>
+      <div class="antes">Cotação montada à mão a cada pedido no WhatsApp.</div>
+      <p class="agora">Responde com tarifa e disponibilidade lidas ao vivo do sistema do hotel.</p>
+    </li>
+    <li>
+      <div class="sis">HeadTable<small>gestão da equipe comercial</small></div>
+      <div class="antes">Pendência espalhada em grupo de WhatsApp e áudio esquecido.</div>
+      <p class="agora">Áudio encaminhado vira tarefa, e a pauta do dia sai pronta toda manhã.</p>
+    </li>
+    <li>
+      <div class="sis">GroupOps<small>reservas de grupo</small></div>
+      <div class="antes">Grupo controlado em planilha, conversa e cobrança soltas.</div>
+      <p class="agora">Lista de quartos, cobrança e histórico da conversa num lugar só.</p>
+    </li>
+    <li>
+      <div class="sis">Hotelevo e Radar<small>preço e demanda</small></div>
+      <div class="antes">Preço decidido no feeling, olhando concorrente um por um.</div>
+      <p class="agora">Leitura diária de ritmo de venda e concorrência, com o motivo de cada sugestão. Base de <b>32 mil</b> reservas históricas.</p>
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="t-res">
+  <h2 id="t-res">O resultado no hotel</h2>
+  <div class="col">
+    <p>RevPAR e diária média <b style="font-family:var(--grot);color:var(--latao)">18% acima</b> do ano anterior no acumulado de abril a novembro de 2026, com ocupação estável. De julho a novembro, diária até 29% maior com ocupação mantida ou ampliada.</p>
+  </div>
+</section>
+
+<section aria-labelledby="t-como">
+  <h2 id="t-como">Como eu trabalho</h2>
+  <p class="sub">Três regras que seguro em todo sistema que construo.</p>
+  <div class="principios">
+    <div><h3>Medir antes e depois</h3><p>Nada de "aumentou muito". Se não tem número de antes, não tem promessa de depois.</p></div>
+    <div><h3>A máquina prepara, a pessoa decide</h3><p>Dinheiro nunca se move sozinho. O sistema confere, alerta e deixa pronto; quem aprova é humano, com registro.</p></div>
+    <div><h3>Produção de verdade</h3><p>Teste automatizado, backup, monitoramento e alerta antes de colocar alguém para depender do sistema.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="t-pilha" class="pilha">
+  <h2 id="t-pilha">Com o que construo</h2>
+  <p><b>Linguagem e dados:</b> Python, PostgreSQL, SQLite, Google Sheets API.</p>
+  <p><b>IA:</b> agentes com Claude, GPT e Groq; transcrição e síntese de voz; leitura de documentos.</p>
+  <p><b>Integrações:</b> WhatsApp Cloud API da Meta, APIs de PMS, e-mail (IMAP e SMTP), portais de operadoras.</p>
+  <p><b>Infraestrutura:</b> servidores Linux em VPS, Docker, systemd, Caddy, Git e GitHub, testes com pytest.</p>
+  <p><b>Hotelaria:</b> Hospedin, HSystem (HPrice, HUnit, HBook), Omnibees, Oracle Opera, TOTVS Hotelaria, extranets de OTA.</p>
+</section>
+
+<footer>
+  <p>Procuro um time onde eu possa fazer isso em escala: entrar no negócio do cliente, entender a operação por dentro e entregar o sistema funcionando.</p>
+  <nav class="contato" aria-label="Contato no rodapé">
+    <a href="https://www.linkedin.com/in/maysoncafe">LinkedIn</a>
+    <a href="mailto:cafemayson@gmail.com">E-mail</a>
+    <a href="https://wa.me/5585994058502">WhatsApp</a>
+  </nav>
+</footer>
+
+</div>
+</body>
+</html>
