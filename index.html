@@ -8,81 +8,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --papel:#EEF1EC; --tinta:#1E2B26; --musgo:#4D6B57; --cinza:#7C877F;
-    --linha:#C9D1C8; --latao:#A8772A;
-    --grot:"Familjen Grotesk",system-ui,sans-serif;
-    --serif:"Newsreader",Georgia,serif;
-  }
-  *{box-sizing:border-box}
-  html{background:var(--papel);color:var(--tinta)}
-  body{margin:0;font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:var(--musgo);text-underline-offset:3px}
-  a:focus-visible{outline:2px solid var(--latao);outline-offset:3px;border-radius:2px}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
-  .col{max-width:680px}
-
-  header{padding:88px 0 56px}
-  .nome{font-family:var(--grot);font-weight:600;font-size:17px;letter-spacing:.01em;color:var(--musgo);margin:0 0 28px}
-  h1{font-family:var(--grot);font-weight:700;font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0 0 28px;max-width:16ch}
-  .lead{font-size:20px;max-width:58ch;margin:0 0 32px}
-  .contato{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--grot);font-size:16px;font-weight:500}
-
-  section{padding:56px 0;border-top:1px solid var(--linha)}
-  h2{font-family:var(--grot);font-weight:600;font-size:26px;letter-spacing:-.01em;margin:0 0 8px}
-  .sub{color:var(--cinza);margin:0 0 36px;max-width:60ch}
-
-  /* o livro-razão: antes e agora */
-  .razao{list-style:none;margin:0;padding:0}
-  .razao li{display:grid;grid-template-columns:200px 1fr 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--linha)}
-  .razao li:last-child{border-bottom:0}
-  .sis{font-family:var(--grot);font-weight:600;font-size:18px;line-height:1.3}
-  .sis small{display:block;font-weight:500;font-size:14px;color:var(--cinza);margin-top:4px}
-  .antes{color:var(--cinza);text-decoration:line-through;text-decoration-color:rgba(124,135,127,.55);text-decoration-thickness:1px}
-  .agora{margin:0}
-  .agora b{font-family:var(--grot);font-weight:700;color:var(--latao)}
-  .cab{display:grid;grid-template-columns:200px 1fr 1fr;gap:28px;font-family:var(--grot);font-size:14px;font-weight:600;color:var(--cinza);padding-bottom:10px;border-bottom:1px solid var(--tinta)}
-
-  .principios{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-  .principios h3{font-family:var(--grot);font-weight:600;font-size:19px;margin:0 0 8px;line-height:1.3}
-  .principios p{margin:0;font-size:17px}
-
-  .pilha p{margin:0 0 12px;max-width:72ch}
-  .pilha b{font-family:var(--grot);font-weight:600}
-
-  footer{padding:56px 0 88px;border-top:1px solid var(--linha)}
-  footer p{margin:0 0 16px;max-width:58ch}
-
-  @media (max-width:760px){
-    header{padding:56px 0 40px}
-    .cab{display:none}
-    .razao li{grid-template-columns:1fr;gap:8px}
-    .antes::before{content:"Antes:\00a0";text-decoration:none;display:inline-block;color:var(--cinza)}
-    .agora::before{content:"Agora: ";font-family:var(--grot);font-weight:600;color:var(--musgo)}
-    .principios{grid-template-columns:1fr;gap:28px}
-    body{font-size:17px}
-    .lead{font-size:18px}
-  }
-  @media print{header{padding-top:24px}section{break-inside:avoid}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
-
+<div class="topo"><a href="">Mayson Café</a><nav aria-label="Navegação"><a href="#sobre">Sobre</a><a href="#trabalho">Trabalho</a><a href="#contato">Contato</a></nav></div>
 <header>
-  <p class="nome">Mayson Café, Fortaleza</p>
   <h1>Gerencio um hotel e escrevo o software que ele usa.</h1>
   <p class="lead">Sou gerente comercial do Hotel Rotorua Inn, 55 apartamentos em Fortaleza. Em 2026 tirei do papel, com IA como copiloto, os sistemas que hoje recebem reservas, conferem faturas, atendem hóspedes e preparam o dia da equipe. Todos rodam em produção, com dado real e gente de verdade usando.</p>
-  <nav class="contato" aria-label="Contato">
-    <a href="https://www.linkedin.com/in/maysoncafe">LinkedIn</a>
-    <a href="mailto:cafemayson@gmail.com">cafemayson@gmail.com</a>
-    <a href="https://wa.me/5585994058502">WhatsApp (85) 99405-8502</a>
-    <a href="https://cafemayson-sys.github.io/vitrine-rms/">Projeto público: Vitrine RMS</a>
-  </nav>
 </header>
 
-<section aria-labelledby="t-razao">
+<section id="sobre" aria-labelledby="t-sobre">
+  <h2 id="t-sobre">Sobre mim</h2>
+  <div class="col">
+    <p>Comecei na hotelaria pelo balcão: reservas, recepção, auditoria noturna, guest relations em resort de luxo. Foi ali que aprendi onde a operação trava, porque eu era quem digitava a reserva de novo, conferia a fatura linha por linha e respondia a mesma pergunta pela décima vez.</p>
+    <p>Não sou programador de formação. Aprendo por engenharia reversa: pego uma referência que funciona, desmonto, entendo por que funciona e adapto para a realidade do hotel. Com a IA como copiloto, isso virou software de verdade, com teste, backup e monitoramento.</p>
+    <p>Hoje faço as duas coisas ao mesmo tempo: cuido do comercial e do revenue do hotel e construo, na A THE ONE, sistemas para hotelaria independente e turismo.</p>
+  </div>
+  <ol class="linha-tempo" aria-label="Trajetória">
+    <li><span class="quando">set/2026 a hoje</span><span><b>A THE ONE</b>, Head de Revenue e Automação</span></li>
+    <li><span class="quando">abr/2026 a hoje</span><span><b>Hotel Rotorua Inn</b>, Gerente Comercial (antes, Coordenador de Reservas)</span></li>
+    <li><span class="quando">2024 a 2025</span><span><b>Mareiro Hotéis</b>, Recepcionista Bilíngue</span></li>
+    <li><span class="quando">2022 a 2023</span><span><b>Carmel Taíba Resort</b>, Recepção e Guest Relations</span></li>
+    <li><span class="quando">2018</span><span><b>Hotéis Seara</b>, Assistente de Reservas</span></li>
+    <li><span class="quando">2011 a 2015</span><span><b>Sert Engenharia e VEGA</b>, funções administrativas</span></li>
+  </ol>
+</section>
+<section id="trabalho" aria-labelledby="t-razao">
   <h2 id="t-razao">O que mudou na operação</h2>
   <p class="sub">Cada linha é um trabalho que alguém fazia à mão e que hoje um sistema faz, com o resultado medido.</p>
   <div class="cab" aria-hidden="true"><span>Sistema</span><span>Antes</span><span>Agora</span></div>
@@ -124,14 +76,18 @@
     </li>
   </ul>
 </section>
-
-<section aria-labelledby="t-res">
-  <h2 id="t-res">O resultado no hotel</h2>
-  <div class="col">
-    <p>RevPAR e diária média <b style="font-family:var(--grot);color:var(--latao)">18% acima</b> do ano anterior no acumulado de abril a novembro de 2026, com ocupação estável. De julho a novembro, diária até 29% maior com ocupação mantida ou ampliada.</p>
+<section aria-labelledby="t-casos">
+  <h2 id="t-casos">Dois casos por dentro</h2>
+  <p class="sub">Como funcionam, o que deu errado no caminho e o que ficou de lição.</p>
+  <div class="casos">
+    <div><h3>Robô de reservas</h3><p>O e-mail da operadora vira reserva no PMS sem ninguém digitar. 95% entram sozinhas.</p><a class="caso-link" href="casos/robo-de-reservas.html">Ler o caso</a></div>
+    <div><h3>Assistente financeira</h3><p>Lê boleto e nota, confere o valor e avisa o dono por voz. Prepara tudo e nunca paga nada.</p><a class="caso-link" href="casos/assistente-financeira.html">Ler o caso</a></div>
   </div>
 </section>
-
+<section aria-labelledby="t-res">
+  <h2 id="t-res">O resultado no hotel</h2>
+  <div class="col"><p>RevPAR e diária média <span class="numero">18% acima</span> do ano anterior no acumulado de abril a novembro de 2026, com ocupação estável. De julho a novembro, diária até 29% maior com ocupação mantida ou ampliada.</p></div>
+</section>
 <section aria-labelledby="t-como">
   <h2 id="t-como">Como eu trabalho</h2>
   <p class="sub">Três regras que seguro em todo sistema que construo.</p>
@@ -141,7 +97,6 @@
     <div><h3>Produção de verdade</h3><p>Teste automatizado, backup, monitoramento e alerta antes de colocar alguém para depender do sistema.</p></div>
   </div>
 </section>
-
 <section aria-labelledby="t-pilha" class="pilha">
   <h2 id="t-pilha">Com o que construo</h2>
   <p><b>Linguagem e dados:</b> Python, PostgreSQL, SQLite, Google Sheets API.</p>
@@ -151,15 +106,14 @@
   <p><b>Hotelaria:</b> Hospedin, HSystem (HPrice, HUnit, HBook), Omnibees, Oracle Opera, TOTVS Hotelaria, extranets de OTA.</p>
 </section>
 
-<footer>
-  <p>Procuro um time onde eu possa fazer isso em escala: entrar no negócio do cliente, entender a operação por dentro e entregar o sistema funcionando.</p>
-  <nav class="contato" aria-label="Contato no rodapé">
+<footer id="contato">
+  <p>Procuro um time onde eu possa fazer isso em escala: entrar no negócio, entender a operação por dentro e entregar o sistema funcionando. Se faz sentido para você, vamos conversar.</p>
+  <nav class="contato" aria-label="Contato">
     <a href="https://www.linkedin.com/in/maysoncafe">LinkedIn</a>
-    <a href="mailto:cafemayson@gmail.com">E-mail</a>
-    <a href="https://wa.me/5585994058502">WhatsApp</a>
+    <a href="mailto:cafemayson@gmail.com">cafemayson@gmail.com</a>
+    <a href="https://wa.me/5585994058502">WhatsApp (85) 99405-8502</a>
   </nav>
 </footer>
-
 </div>
 </body>
 </html>

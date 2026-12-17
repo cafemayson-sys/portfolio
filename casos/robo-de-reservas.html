@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robô de reservas: o e-mail da operadora vira reserva no PMS</title>
+<meta name="description" content="Caso: como um robô passou a lançar sozinho 95% das reservas de operadora de um hotel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="topo"><a href="../">Mayson Café</a><nav aria-label="Navegação"><a href="../#sobre">Sobre</a><a href="../#trabalho">Trabalho</a><a href="../#contato">Contato</a></nav></div>
+<article class="caso">
+<header>
+  <p class="nome">Caso</p>
+  <h1>O e-mail da operadora vira reserva no PMS, sem ninguém digitar.</h1>
+  <p class="lead">Hoje <span class="numero">95%</span> das reservas de operadora entram no sistema do hotel sozinhas. As outras 5% chegam para uma pessoa já com o motivo apontado.</p>
+</header>
+<section aria-labelledby="c1">
+  <h2 id="c1">O problema</h2>
+  <p>Operadoras como a CVC mandam cada reserva por e-mail. Alguém da recepção abria a mensagem e digitava tudo de novo no PMS: hóspede, datas, categoria, valor. Em alta temporada eram dezenas por semana, com três riscos: erro de digitação, atraso (quarto vendido duas vezes enquanto o e-mail esperava) e reserva esquecida na caixa de entrada.</p>
+</section>
+<section aria-labelledby="c2">
+  <h2 id="c2">Como funciona</h2>
+  <ol>
+    <li>O robô lê a caixa de e-mail das operadoras de tempos em tempos.</li>
+    <li>Extrai os dados da reserva e reconhece o tipo de mensagem: reserva nova, alteração, cancelamento ou só um pedido.</li>
+    <li>Confere se a reserva já existe, para nunca lançar em dobro.</li>
+    <li>Lança no PMS pela API e registra tudo o que fez.</li>
+    <li>O que ele não entende com segurança, ele não chuta: separa e avisa uma pessoa, dizendo por quê.</li>
+  </ol>
+</section>
+<section aria-labelledby="c3">
+  <h2 id="c3">O que deu errado no caminho</h2>
+  <p><b>Pedido de reserva não é reserva.</b> Quando o bloqueio de quartos da operadora enche, ela manda um "pedido de reserva", que ainda depende de aceite do hotel. Na primeira versão o robô tratava os dois igual. Hoje ele separa, e o pedido vai para decisão humana.</p>
+  <p><b>Cota da API.</b> O PMS limita quantas chamadas cabem por minuto. Uma varredura pesada que eu rodava em paralelo estourou esse limite, e o robô perdeu reservas naquele intervalo. A correção: quando a API recusa por excesso, o robô espera e tenta de novo, em vez de desistir.</p>
+</section>
+<section aria-labelledby="c4">
+  <h2 id="c4">O que ficou de lição</h2>
+  <p>Automação boa não é a que acerta tudo; é a que sabe quando não sabe. Os 5% que vão para uma pessoa são o que mantém os 95% confiáveis.</p>
+</section>
+</article>
+<footer id="contato">
+  <p>Procuro um time onde eu possa fazer isso em escala: entrar no negócio, entender a operação por dentro e entregar o sistema funcionando. Se faz sentido para você, vamos conversar.</p>
+  <nav class="contato" aria-label="Contato">
+    <a href="https://www.linkedin.com/in/maysoncafe">LinkedIn</a>
+    <a href="mailto:cafemayson@gmail.com">cafemayson@gmail.com</a>
+    <a href="https://wa.me/5585994058502">WhatsApp (85) 99405-8502</a>
+  </nav>
+</footer>
+</div>
+</body>
+</html>
